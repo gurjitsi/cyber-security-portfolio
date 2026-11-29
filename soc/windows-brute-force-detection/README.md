@@ -85,6 +85,31 @@ The CSV and underlying detection logic were analysed using Python.
 
 SPL queries were authored but have not yet been executed in Splunk. Therefore, this project distinguishes between Python-validated detection logic and unverified SPL runtime behaviour.
 
+## Splunk SIEM Validation
+
+The Windows Security dataset was imported into Splunk Enterprise and indexed under `windows`.
+
+### Data verification
+- 74 total events indexed
+- 67 failed logons (Event ID 4625)
+- 6 successful logons (Event ID 4624)
+- 1 account lockout (Event ID 4740)
+
+### Validated SPL detections
+1. Repeated failed logins by source IP and account.
+2. Incorrect-password attempts (SubStatus `0xC000006A`).
+3. Multiple accounts targeted from one source IP.
+4. Successful login following prior failed login activity.
+5. Successful login following failures against multiple accounts.
+
+All five SPL searches were executed successfully against the sample dataset.
+
+**Validation report:** [Splunk Validation Report](reports/splunk_validation.md)
+
+**SIEM:** Splunk Enterprise
+
+**Environment:** macOS ARM lab
+
 ## Repository Structure
 
 ```text
